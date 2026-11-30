@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Страница «Состав партии»
+   ========================================================================== */
+.players-page {
+    --roster-card-bg: rgba(15, 15, 25, 0.68);
+}
+
+.roster-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: -0.5rem 0 2rem;
+}
+
+.roster-stat {
+    padding: 1.25rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-bg-tertiary));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+}
+
+.roster-stat-number {
+    color: var(--color-accent-gold);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.roster-stat-label {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.roster-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 1rem;
+}
+
+.roster-tab {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--roster-card-bg);
+    color: var(--color-text-secondary);
+    padding: 0.85rem 1.1rem;
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.roster-tab:hover,
+.roster-tab.active {
+    border-color: var(--color-accent-purple);
+    color: var(--color-text-primary);
+    background: rgba(168, 85, 247, 0.13);
+}
+
+.roster-tab.active {
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.12);
+}
+
+.roster-tab i { margin-right: 0.45rem; }
+
+.roster-panel { display: none; }
+.roster-panel.active { display: block; }
+
+.roster-player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.roster-player-card,
+.fallen-character-card {
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-bg-tertiary));
+    padding: 1.4rem;
+}
+
+.roster-player-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.roster-player-name {
+    color: var(--color-accent-purple);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.roster-player-state {
+    color: var(--color-accent-blue);
+    font-size: 0.78rem;
+}
+
+.roster-player-state.empty-state { color: var(--color-text-secondary); }
+
+.roster-character { display: flex; align-items: center; gap: 1rem; }
+
+.roster-character-icon,
+.fallen-icon {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(59, 130, 246, 0.14);
+    color: var(--color-accent-blue);
+    font-size: 1.45rem;
+}
+
+.roster-character h3,
+.fallen-character-card h3 {
+    margin: 0 0 0.25rem;
+    color: var(--color-text-primary);
+    font-size: 1.2rem;
+}
+
+.roster-character p,
+.fallen-character-card p {
+    margin: 0 0 0.45rem;
+    color: var(--color-text-secondary);
+}
+
+.character-status { color: var(--color-accent-blue); font-size: 0.78rem; }
+.character-status i { font-size: 0.55rem; margin-right: 0.3rem; }
+
+.roster-empty-character {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--color-text-secondary);
+}
+.roster-empty-character > i { color: var(--color-text-secondary); font-size: 1.5rem; }
+.roster-empty-character p { margin: 0; line-height: 1.55; }
+
+.fallen-list { display: grid; gap: 1rem; }
+.fallen-character-card { display: flex; align-items: center; gap: 1.1rem; }
+.fallen-icon { background: rgba(180, 70, 70, 0.14); color: #d78a8a; }
+.fallen-owner { display: block; color: var(--color-text-secondary); font-size: 0.8rem; margin-bottom: 0.3rem; }
+.fallen-status { color: #d78a8a; font-size: 0.8rem; }
+
+.roster-note {
+    margin: 1.25rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.roster-note i { margin-right: 0.35rem; color: var(--color-accent-blue); }
+
+.roster-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+.roster-table { width: 100%; border-collapse: collapse; min-width: 560px; background: var(--roster-card-bg); }
+.roster-table th, .roster-table td { padding: 1rem 1.1rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+.roster-table thead th { color: var(--color-accent-blue); background: rgba(59, 130, 246, 0.08); }
+.roster-table tbody th { color: var(--color-text-primary); }
+.roster-table td { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.roster-table tfoot th, .roster-table tfoot td { color: var(--color-accent-gold); font-weight: 700; border-bottom: 0; }
+
+@media (max-width: 768px) {
+    .roster-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .roster-tabs { display: grid; grid-template-columns: 1fr; }
+    .roster-tab { text-align: left; }
+}
+
+@media (max-width: 480px) {
+    .roster-stat { padding: 1rem 0.5rem; }
+    .roster-stat-number { font-size: 1.7rem; }
+    .roster-player-card, .fallen-character-card { padding: 1rem; }
+    .fallen-character-card { align-items: flex-start; }
+}

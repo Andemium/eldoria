@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Состав партии - Эльдория</title>
+    <meta name="description" content="Сводка по игрокам и персонажам кампании: текущий состав, погибшие персонажи и статистика.">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Эльдория">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Состав партии - Эльдория">
+    <meta property="og:description" content="Сводка по игрокам и персонажам кампании: текущий состав, погибшие персонажи и статистика.">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+    <div id="main-content" class="visible">
+        <nav class="sidebar"></nav>
+        <script src="../js/sidebar.js"></script>
+
+        <main class="content players-page">
+            <div class="content-header">
+                <h2><i class="fas fa-users"></i> Состав партии</h2>
+                <p>Краткая сводка по игрокам и всем известным персонажам кампании</p>
+            </div>
+
+            <div class="roster-overview" aria-label="Общая статистика партии">
+                <div class="roster-stat"><span class="roster-stat-number">3</span><span class="roster-stat-label">Игрока</span></div>
+                <div class="roster-stat"><span class="roster-stat-number">4</span><span class="roster-stat-label">Всего персонажей</span></div>
+                <div class="roster-stat"><span class="roster-stat-number">2</span><span class="roster-stat-label">В строю</span></div>
+                <div class="roster-stat"><span class="roster-stat-number">2</span><span class="roster-stat-label">Погибли</span></div>
+            </div>
+
+            <div class="roster-tabs" role="tablist" aria-label="Разделы состава партии">
+                <button class="roster-tab active" type="button" role="tab" id="tab-current" aria-controls="panel-current" aria-selected="true" data-roster-tab="current"><i class="fas fa-user-shield"></i> Текущие персонажи</button>
+                <button class="roster-tab" type="button" role="tab" id="tab-fallen" aria-controls="panel-fallen" aria-selected="false" data-roster-tab="fallen"><i class="fas fa-cross"></i> Погибшие</button>
+                <button class="roster-tab" type="button" role="tab" id="tab-counts" aria-controls="panel-counts" aria-selected="false" data-roster-tab="counts"><i class="fas fa-chart-bar"></i> Статистика игроков</button>
+            </div>
+
+            <section class="roster-panel active" id="panel-current" role="tabpanel" aria-labelledby="tab-current" data-roster-panel="current">
+                <div class="roster-player-grid">
+                    <article class="roster-player-card">
+                        <div class="roster-player-heading"><span class="roster-player-name">Ваня</span><span class="roster-player-state">Есть персонаж в игре</span></div>
+                        <div class="roster-character current-character">
+                            <div class="roster-character-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div><h3>Боб</h3><p>Человек • Воин</p><span class="character-status"><i class="fas fa-circle"></i> Текущий персонаж</span></div>
+                        </div>
+                    </article>
+
+                    <article class="roster-player-card">
+                        <div class="roster-player-heading"><span class="roster-player-name">Лёха</span><span class="roster-player-state empty-state">Нет активного персонажа</span></div>
+                        <div class="roster-empty-character"><i class="fas fa-hourglass-half"></i><p>После гибели Варвара новый основной персонаж пока не выбран.</p></div>
+                    </article>
+
+                    <article class="roster-player-card">
+                        <div class="roster-player-heading"><span class="roster-player-name">Вова</span><span class="roster-player-state">Есть персонаж в игре</span></div>
+                        <div class="roster-character current-character">
+                            <div class="roster-character-icon"><i class="fas fa-music"></i></div>
+                            <div><h3>Карла</h3><p>Эльф • Бард</p><span class="character-status"><i class="fas fa-circle"></i> Основной персонаж</span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="roster-panel" id="panel-fallen" role="tabpanel" aria-labelledby="tab-fallen" data-roster-panel="fallen" hidden>
+                <div class="fallen-list">
+                    <article class="fallen-character-card">
+                        <div class="fallen-icon"><i class="fas fa-skull"></i></div>
+                        <div><span class="fallen-owner">Игрок: Ваня</span><h3>Плут</h3><p>Предыдущий персонаж Вани. Погиб во время событий кампании.</p><span class="fallen-status">Персонаж погиб</span></div>
+                    </article>
+                    <article class="fallen-character-card">
+                        <div class="fallen-icon"><i class="fas fa-skull"></i></div>
+                        <div><span class="fallen-owner">Игрок: Лёха</span><h3>Варвар</h3><p>Персонаж Лёхи. Погиб во время событий кампании; нового основного персонажа пока нет.</p><span class="fallen-status">Персонаж погиб</span></div>
+                    </article>
+                </div>
+                <p class="roster-note"><i class="fas fa-info-circle"></i> Имена погибших персонажей не указаны, поэтому они обозначены по классам.</p>
+            </section>
+
+            <section class="roster-panel" id="panel-counts" role="tabpanel" aria-labelledby="tab-counts" data-roster-panel="counts" hidden>
+                <div class="roster-table-wrap">
+                    <table class="roster-table">
+                        <thead><tr><th>Игрок</th><th>Всего персонажей</th><th>Текущие</th><th>Погибшие</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Ваня</th><td>2</td><td>1</td><td>1</td></tr>
+                            <tr><th scope="row">Лёха</th><td>1</td><td>0</td><td>1</td></tr>
+                            <tr><th scope="row">Вова</th><td>1</td><td>1</td><td>0</td></tr>
+                        </tbody>
+                        <tfoot><tr><th scope="row">Итого</th><td>4</td><td>2</td><td>2</td></tr></tfoot>
+                    </table>
+                </div>
+                <p class="roster-note"><i class="fas fa-info-circle"></i> В подсчёт включены все персонажи, перечисленные в текущей сводке. Новый персонаж Лёхи будет добавлен, когда он появится.</p>
+            </section>
+        </main>
+    </div>
+    <script src="../js/reveal.js"></script>
+    <script src="../js/pages/players.js"></script>
+</body>
+</html>
